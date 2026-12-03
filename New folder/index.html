@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شركة مودرن ستون جرانيت - القسم الأول: النشر</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.35);
+    }
+    .purple-card-glow {
+      background: linear-gradient(145deg, #5b21b6 0%, #7c3aed 55%, #4c1d95 100%);
+      box-shadow: 0 14px 30px -6px rgba(109, 40, 217, 0.42);
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-card-in {
+      animation: fadeSlideIn 0.24s ease-out forwards;
+    }
+    /* Custom scrollbar for tables */
+    .table-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-4 left-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fixed inset-0 z-30 bg-slate-900/60 backdrop-blur-xs hidden lg:hidden"></div>
+
+  <!-- Mobile Top Bar -->
+  <header class="lg:hidden bg-slate-900 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-20 shadow-md">
+    <div class="flex items-center gap-2.5">
+      <button id="btnOpenSidebar" type="button" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white cursor-pointer" aria-label="فتح القائمة">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+      <div>
+        <h1 class="text-sm font-extrabold">مودرن ستون جرانيت</h1>
+        <p class="text-[11px] text-purple-300">القسم الأول: النشر</p>
+      </div>
+    </div>
+    <button id="btnSyncSheetMobile" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-purple-700 text-white text-xs font-bold cursor-pointer">
+      <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+      <span>مزامنة</span>
+    </button>
+  </header>
+
+  <!-- Right Sidebar (القائمة الجانبية) -->
+  <aside id="appSidebar" class="fixed inset-y-0 right-0 z-40 w-72 bg-slate-900 text-white flex flex-col justify-between border-l border-slate-800 shadow-2xl transform translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-transform duration-200 shrink-0">
+    <div class="p-5 space-y-6 overflow-y-auto">
+      <!-- Brand -->
+      <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shrink-0">
+            <i data-lucide="layers" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-base font-extrabold leading-snug">مودرن ستون جرانيت</h1>
+            <span class="inline-block mt-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-600/30 text-purple-200 border border-purple-400/30">
+              القسم الأول: النشر
+            </span>
+          </div>
+        </div>
+        <button id="btnCloseSidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer" aria-label="إغلاق القائمة">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Sidebar Navigation -->
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-bold text-slate-400 px-3 mb-2">أقسام نظام النشر</p>
+        <nav class="flex flex-col gap-1.5" aria-label="القائمة الجانبية">
+          <button type="button" data-tab="entry" class="tab-btn tab-active w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold transition cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="plus-square" class="w-4 h-4"></i>
+              <span>1- دخول البلوكات</span>
+            </span>
+          </button>
+          <button type="button" data-tab="inventory" class="tab-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="warehouse" class="w-4 h-4"></i>
+              <span>2- مخزون البلوكات</span>
+            </span>
+          </button>
+          <button type="button" data-tab="sawing" class="tab-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="ruler" class="w-4 h-4"></i>
+              <span>3- إنتاجية نشر</span>
+            </span>
+          </button>
+          <button type="button" data-tab="edging" class="tab-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>4- إنتاجية أدد</span>
+            </span>
+            <span id="edgingTabBadge" class="px-2 py-0.5 text-xs rounded-full bg-amber-500/20 text-amber-300 font-extrabold">0</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Sidebar Footer Actions -->
+    <div class="p-4 border-t border-slate-800 space-y-2.5 bg-slate-950/40">
+      <div class="flex items-center justify-between">
+        <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-900/50 text-emerald-200 text-xs font-semibold border border-emerald-700/50 w-full justify-center">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>متصل بجوجل شيت</span>
+        </span>
+      </div>
+      <button id="btnSyncSheet" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold transition cursor-pointer">
+        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        <span>مزامنة جوجل شيت</span>
+      </button>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btnExportAll" type="button" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition cursor-pointer">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>تصدير CSV</span>
+        </button>
+        <button id="btnResetDemo" type="button" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-200 text-xs font-semibold border border-slate-700 transition cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>تجريبية</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 min-w-0 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Top KPI Summary Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-slate-500">إجمالي البلوكات</p>
+          <p id="kpiTotalBlocks" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          <p id="kpiTotalBlocksVol" class="text-xs text-slate-500 mt-0.5">0.00 م³ أصلي</p>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+          <i data-lucide="box" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-slate-500">المخزون المتبقي</p>
+          <p id="kpiRemainingVol" class="text-2xl font-extrabold text-emerald-600 mt-1">0.00 م³</p>
+          <p id="kpiTotalCuts" class="text-xs text-slate-500 mt-0.5">0 قلبة منفذة</p>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+          <i data-lucide="package-check" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-slate-500">إنتاجية النشر</p>
+          <p id="kpiSawingM2" class="text-2xl font-extrabold text-purple-700 mt-1">0.00 م²</p>
+          <p id="kpiSawingCount" class="text-xs text-slate-500 mt-0.5">0 عملية نشر</p>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0">
+          <i data-lucide="scissors" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-slate-500">إنتاجية أدد (تم أدد)</p>
+          <p id="kpiEdgingM2" class="text-2xl font-extrabold text-amber-600 mt-1">0.00 م²</p>
+          <p id="kpiEdgingCount" class="text-xs text-slate-500 mt-0.5">0 شريحة جاهزة</p>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ==================== TAB 1: دخول البلوكات ==================== -->
+    <section id="panel-entry" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">تسجيل دخول بلوك جديد</h2>
+            <p class="text-xs text-slate-500 mt-0.5">يتم حساب المتر المكعب تلقائياً (الطول × العرض × الارتفاع) وترحيله مباشرة إلى مخزون البلوكات</p>
+          </div>
+          <span id="entryFormModeBadge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">وضع تعديل البلوك</span>
+        </div>
+
+        <form id="blockForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <input type="hidden" id="blockEditId" value="" />
+
+          <div>
+            <label for="blockDate" class="block text-xs font-bold text-slate-700 mb-1.5">التاريخ *</label>
+            <input type="date" id="blockDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none bg-slate-50 focus:bg-white" />
+          </div>
+
+          <div>
+            <label for="blockNumber" class="block text-xs font-bold text-slate-700 mb-1.5">رقم البلوك *</label>
+            <input type="text" id="blockNumber" required placeholder="مثال: B-105" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none bg-slate-50 focus:bg-white" />
+          </div>
+
+          <div>
+            <label for="blockQuarry" class="block text-xs font-bold text-slate-700 mb-1.5">اسم المحجر *</label>
+            <input type="text" id="blockQuarry" list="quarrySuggestions" required placeholder="مثال: محجر أسوان" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none bg-slate-50 focus:bg-white" />
+          </div>
+
+          <div>
+            <label for="blockMaterial" class="block text-xs font-bold text-slate-700 mb-1.5">الخامة *</label>
+            <input type="text" id="blockMaterial" list="materialSuggestions" required placeholder="مثال: جرانيت حلايب" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none bg-slate-50 focus:bg-white" />
+          </div>
+
+          <div>
+            <label for="blockLength" class="block text-xs font-bold text-slate-700 mb-1.5">الطول (م) *</label>
+            <input type="number" step="0.01" min="0.01" id="blockLength" required placeholder="2.80" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none bg-slate-50 focus:bg-white" />
+          </div>
+
+          <div>
+            <label for="blockWidth" class="block text-xs font-bold text-slate-700 mb-1.5">العرض (م) *</label>
+            <input type="number" step="0.01" min="0.01" id="blockWidth" required placeholder="1.60" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none bg-slate-50 focus:bg-white" />
+          </div>
+
+          <div>
+            <label for="blockHeight" class="block text-xs font-bold text-slate-700 mb-1.5">الارتفاع (م) *</label>
+            <input type="number" step="0.01" min="0.01" id="blockHeight" required placeholder="1.50" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none bg-slate-50 focus:bg-white" />
+          </div>
+
+          <div>
+            <label for="blockM3" class="block text-xs font-bold text-slate-700 mb-1.5">متر مكعب (م³) *</label>
+            <input type="number" step="0.001" min="0.001" id="blockM3" required placeholder="تلقائي" class="w-full px-3 py-2.5 rounded-xl border border-purple-300 bg-purple-50/60 text-purple-900 text-sm font-extrabold focus:ring-2 focus:ring-purple-500 outline-none" />
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-end gap-2 pt-2">
+            <button type="button" id="btnCancelBlockEdit" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-100 transition cursor-pointer">
+              إلغاء التعديل
+            </button>
+            <button type="submit" id="btnSaveBlock" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>حفظ البلوك في الدخول والمخزون</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Block Entry Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base font-extrabold text-slate-900">سجل دخول البلوكات</h3>
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text" id="searchEntry" placeholder="بحث برقم البلوك أو الخامة أو المحجر..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-purple-500 outline-none" />
+          </div>
+        </div>
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-right text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-xs font-bold border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">التاريخ</th>
+                <th class="px-4 py-3">رقم البلوك</th>
+                <th class="px-4 py-3">اسم المحجر</th>
+                <th class="px-4 py-3">الخامة</th>
+                <th class="px-4 py-3">طول (م)</th>
+                <th class="px-4 py-3">عرض (م)</th>
+                <th class="px-4 py-3">ارتفاع (م)</th>
+                <th class="px-4 py-3">متر مكعب (م³)</th>
+                <th class="px-4 py-3 text-center">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="entryTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: مخزون البلوكات ==================== -->
+    <section id="panel-inventory" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">مخزون البلوكات وحركة القلبات</h2>
+            <p class="text-xs text-slate-500 mt-0.5">يتم تجميع عدد القلبات تلقائياً من قسم "إنتاجية نشر" وتحويلها إلى متر مكعب للخصم من رصيد البلوك</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filterInventoryStatus" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-purple-500">
+              <option value="all">كل الحالات</option>
+              <option value="available">متاح</option>
+              <option value="low">قارب على النفاد</option>
+              <option value="empty">منتهي</option>
+            </select>
+            <div class="relative w-56">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input type="text" id="searchInventory" placeholder="بحث برقم البلوك أو الخامة..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-purple-500 outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-right text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-xs font-bold border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">التاريخ</th>
+                <th class="px-4 py-3">رقم البلوك</th>
+                <th class="px-4 py-3">المحجر</th>
+                <th class="px-4 py-3">الخامة</th>
+                <th class="px-4 py-3">الأبعاد (ط×ع×إ)</th>
+                <th class="px-4 py-3">الحجم الأصلي (م³)</th>
+                <th class="px-4 py-3 text-center">عدد القلبات</th>
+                <th class="px-4 py-3">المخصوم (م³)</th>
+                <th class="px-4 py-3">المتبقي (م³)</th>
+                <th class="px-4 py-3">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: إنتاجية نشر ==================== -->
+    <section id="panel-sawing" class="tab-panel hidden space-y-6">
+      <!-- Form + Purple Side Card Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Sawing Form (8 cols on lg) -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-100">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">تسجيل إنتاجية النشر (قلبة جديدة)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">اكتب رقم البلوك لعرض تفاصيله في المربع البنفسجي، واختيار "تم أدد" ينقل البيانات تلقائياً لقسم إنتاجية أدد</p>
+            </div>
+            <span id="sawingFormModeBadge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">وضع تعديل النشر</span>
+          </div>
+
+          <form id="sawingForm" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <input type="hidden" id="sawingEditId" value="" />
+
+            <div>
+              <label for="sawingDate" class="block text-xs font-bold text-slate-700 mb-1.5">التاريخ *</label>
+              <input type="date" id="sawingDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 outline-none bg-slate-50 focus:bg-white" />
+            </div>
+
+            <div>
+              <label for="sawingCraftsman" class="block text-xs font-bold text-slate-700 mb-1.5">اسم الصنيعي *</label>
+              <input type="text" id="sawingCraftsman" list="craftsmanSuggestions" required placeholder="مثال: محمد حسن" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 outline-none bg-slate-50 focus:bg-white" />
+            </div>
+
+            <div>
+              <label for="sawingSupervisor" class="block text-xs font-bold text-slate-700 mb-1.5">اسم المشرف *</label>
+              <input type="text" id="sawingSupervisor" list="supervisorSuggestions" required placeholder="مثال: م. أحمد علي" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 outline-none bg-slate-50 focus:bg-white" />
+            </div>
+
+            <div>
+              <label for="sawingBlockNumber" class="block text-xs font-bold text-purple-700 mb-1.5">رقم البلوك (يعرض المربع البنفسجي) *</label>
+              <input type="text" id="sawingBlockNumber" list="blockNumberSuggestions" required placeholder="اكتب رقم البلوك..." class="w-full px-3 py-2.5 rounded-xl border-2 border-purple-300 text-sm font-extrabold text-purple-900 focus:ring-2 focus:ring-purple-500 focus:border-purple-600 outline-none bg-purple-50/40 focus:bg-white" />
+            </div>
+
+            <div>
+              <label for="sawingMaterial" class="block text-xs font-bold text-slate-700 mb-1.5">الخامة *</label>
+              <input type="text" id="sawingMaterial" list="materialSuggestions" required placeholder="تُملأ تلقائياً من البلوك" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 outline-none bg-slate-50 focus:bg-white" />
+            </div>
+
+            <div>
+              <label for="sawingLength" class="block text-xs font-bold text-slate-700 mb-1.5">الطول (م) *</label>
+              <input type="number" step="0.01" min="0.01" id="sawingLength" required placeholder="2.80" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 outline-none bg-slate-50 focus:bg-white" />
+            </div>
+
+            <div>
+              <label for="sawingWidth" class="block text-xs font-bold text-slate-700 mb-1.5">العرض (م) *</label>
+              <input type="number" step="0.01" min="0.01" id="sawingWidth" required placeholder="1.60" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 outline-none bg-slate-50 focus:bg-white" />
+            </div>
+
+            <div>
+              <label for="sawingThickness" class="block text-xs font-bold text-slate-700 mb-1.5">السمك (سم) *</label>
+              <input type="number" step="0.1" min="0.5" id="sawingThickness" required placeholder="2" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 outline-none bg-slate-50 focus:bg-white" />
+            </div>
+
+            <div>
+              <label for="sawingSlices" class="block text-xs font-bold text-slate-700 mb-1.5">عدد الشرائح *</label>
+              <input type="number" step="1" min="1" id="sawingSlices" required placeholder="25" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 outline-none bg-slate-50 focus:bg-white" />
+            </div>
+
+            <div>
+              <label for="sawingM2" class="block text-xs font-bold text-slate-700 mb-1.5">المساحة (م²) *</label>
+              <input type="number" step="0.01" min="0.01" id="sawingM2" required placeholder="تلقائي" class="w-full px-3 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/60 text-emerald-900 text-sm font-extrabold outline-none" />
+            </div>
+
+            <div>
+              <label for="sawingEdgingCraftsman" class="block text-xs font-bold text-slate-700 mb-1.5">اسم صنيعي أدد</label>
+              <input type="text" id="sawingEdgingCraftsman" list="edgingCraftsmanSuggestions" placeholder="مثال: خالد محمود" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 outline-none bg-slate-50 focus:bg-white" />
+            </div>
+
+            <div>
+              <label for="sawingStatus" class="block text-xs font-bold text-slate-700 mb-1.5">الحالة *</label>
+              <select id="sawingStatus" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-purple-500 outline-none bg-slate-50 focus:bg-white">
+                <option value="لم يتم أدد">لم يتم أدد</option>
+                <option value="تم أدد">تم أدد</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2 md:col-span-3">
+              <label for="sawingNotes" class="block text-xs font-bold text-slate-700 mb-1.5">ملاحظات</label>
+              <input type="text" id="sawingNotes" placeholder="أي ملاحظات إضافية عن البلوك أو الشرائح..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 outline-none bg-slate-50 focus:bg-white" />
+            </div>
+
+            <div class="sm:col-span-2 md:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div class="text-xs text-slate-500">
+                حجم الخصم من البلوك لهذه القلبة:
+                <span id="sawingPreviewM3" class="font-extrabold text-purple-700">0.000 م³</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="btnCancelSawingEdit" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-100 transition cursor-pointer">
+                  إلغاء التعديل
+                </button>
+                <button type="submit" id="btnSaveSawing" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                  <span>حفظ إنتاجية النشر</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- PURPLE SIDE CARD (المربع البنفسجي على جنب) -->
+        <aside class="lg:col-span-4">
+          <!-- Idle state when no block number typed yet -->
+          <div id="purpleCardEmpty" class="rounded-2xl border-2 border-dashed border-purple-300 bg-purple-50/70 p-6 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mx-auto">
+              <i data-lucide="cuboid" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-sm font-extrabold text-purple-900">بطاقة تفاصيل البلوك</h3>
+            <p class="text-xs text-purple-700 leading-relaxed">
+              عند كتابة <strong>رقم البلوك</strong> في نموذج إنتاجية النشر، سيظهر هنا المربع البنفسجي بجميع تفاصيل البلوك ورصيده المتبقي وعدد القلبات.
+            </p>
+          </div>
+
+          <!-- Active Purple Card when block is found -->
+          <div id="purpleCardActive" class="hidden purple-card-glow rounded-2xl p-5 text-white animate-card-in space-y-4">
+            <div class="flex items-start justify-between gap-2 border-b border-white/15 pb-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-purple-200">تفاصيل البلوك المحدد</span>
+                <div class="flex items-center gap-2 mt-1">
+                  <h3 id="pcBlockNumber" class="text-2xl font-extrabold tracking-tight">—</h3>
+                  <span id="pcStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white">متاح</span>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                <i data-lucide="box" class="w-5 h-5 text-purple-100"></i>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-white/10 rounded-xl p-2.5">
+                <span class="text-purple-200 block text-[11px]">الخامة</span>
+                <span id="pcMaterial" class="font-bold text-sm mt-0.5 block truncate">—</span>
+              </div>
+              <div class="bg-white/10 rounded-xl p-2.5">
+                <span class="text-purple-200 block text-[11px]">اسم المحجر</span>
+                <span id="pcQuarry" class="font-bold text-sm mt-0.5 block truncate">—</span>
+              </div>
+              <div class="bg-white/10 rounded-xl p-2.5">
+                <span class="text-purple-200 block text-[11px]">تاريخ الدخول</span>
+                <span id="pcDate" class="font-bold text-sm mt-0.5 block">—</span>
+              </div>
+              <div class="bg-white/10 rounded-xl p-2.5">
+                <span class="text-purple-200 block text-[11px]">الأبعاد (ط×ع×إ)</span>
+                <span id="pcDimensions" class="font-bold text-sm mt-0.5 block">—</span>
+              </div>
+            </div>
+
+            <!-- Volume Progress & Cuts -->
+            <div class="bg-black/20 rounded-xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-purple-200">الرصيد المتبقي من البلوك</span>
+                <span id="pcRemainingPct" class="font-extrabold text-white">100%</span>
+              </div>
+              <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
+                <div id="pcProgressBar" class="h-full bg-gradient-to-l from-emerald-300 to-teal-200 rounded-full transition-all duration-300" style="width: 100%"></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+                <div class="bg-white/10 rounded-lg py-1.5 px-1">
+                  <span class="block text-[10px] text-purple-200">الأصلي</span>
+                  <span id="pcOriginalM3" class="text-xs font-extrabold">0.00 م³</span>
+                </div>
+                <div class="bg-white/10 rounded-lg py-1.5 px-1">
+                  <span class="block text-[10px] text-purple-200">المستهلك</span>
+                  <span id="pcUsedM3" class="text-xs font-extrabold text-amber-200">0.00 م³</span>
+                </div>
+                <div class="bg-white/15 rounded-lg py-1.5 px-1 border border-white/20">
+                  <span class="block text-[10px] text-purple-100">المتبقي</span>
+                  <span id="pcRemainingM3" class="text-xs font-extrabold text-emerald-200">0.00 م³</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs bg-white/10 rounded-xl px-3.5 py-2.5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4 text-purple-200"></i>
+                <span class="text-purple-100">عدد القلبات المسجلة:</span>
+              </div>
+              <span id="pcCutsCount" class="text-base font-extrabold text-white">0</span>
+            </div>
+
+            <div id="pcLiveImpact" class="hidden text-xs bg-amber-400/20 border border-amber-300/30 rounded-xl px-3 py-2 text-amber-100 flex items-center justify-between">
+              <span>خصم القلبة الحالية:</span>
+              <span id="pcLiveImpactVal" class="font-extrabold">0.000 م³</span>
+            </div>
+          </div>
+
+          <!-- Not Found Purple State -->
+          <div id="purpleCardNotFound" class="hidden purple-card-glow rounded-2xl p-5 text-white animate-card-in space-y-2.5 opacity-95">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                <i data-lucide="alert-circle" class="w-5 h-5 text-amber-300"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold">رقم البلوك غير مسجل</h3>
+                <p id="pcMissingNumber" class="text-xs text-purple-200">لم يتم العثور على هذا البلوك في دخول البلوكات</p>
+              </div>
+            </div>
+            <p class="text-xs text-purple-100 leading-relaxed">
+              تأكد من كتابة رقم البلوك الصحيح أو قم بتسجيله أولاً في قسم <strong>دخول البلوكات</strong> ليتم احتساب الخصم تلقائياً.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Sawing Productivity Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base font-extrabold text-slate-900">سجل إنتاجية النشر</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filterSawingStatus" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-purple-500">
+              <option value="all">كل الحالات</option>
+              <option value="تم أدد">تم أدد</option>
+              <option value="لم يتم أدد">لم يتم أدد</option>
+            </select>
+            <div class="relative w-56">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input type="text" id="searchSawing" placeholder="بحث برقم البلوك أو الصنيعي..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-purple-500 outline-none" />
+            </div>
+          </div>
+        </div>
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-right text-sm whitespace-nowrap">
+            <thead class="bg-slate-50 text-slate-600 text-xs font-bold border-b border-slate-200">
+              <tr>
+                <th class="px-3 py-3">التاريخ</th>
+                <th class="px-3 py-3">اسم الصنيعي</th>
+                <th class="px-3 py-3">اسم المشرف</th>
+                <th class="px-3 py-3">رقم البلوك</th>
+                <th class="px-3 py-3">الخامة</th>
+                <th class="px-3 py-3">طول</th>
+                <th class="px-3 py-3">عرض</th>
+                <th class="px-3 py-3">سمك (سم)</th>
+                <th class="px-3 py-3">الشرائح</th>
+                <th class="px-3 py-3">م²</th>
+                <th class="px-3 py-3">الخصم (م³)</th>
+                <th class="px-3 py-3">صنيعي أدد</th>
+                <th class="px-3 py-3">الحالة</th>
+                <th class="px-3 py-3">ملاحظات</th>
+                <th class="px-3 py-3 text-center">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="sawingTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: إنتاجية أدد ==================== -->
+    <section id="panel-edging" class="tab-panel hidden space-y-6">
+      <div class="bg-gradient-to-l from-amber-50 to-white rounded-2xl border border-amber-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">إنتاجية أدد (ترحيل تلقائي)</h2>
+            <p class="text-xs text-slate-600 mt-0.5">يتم نقل جميع البيانات هنا تلقائياً عند تسجيل أو تعديل الحالة في "إنتاجية نشر" إلى <strong>تم أدد</strong></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 text-xs">
+          <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200">
+            <span class="text-slate-500 block">إجمالي الشرائح</span>
+            <span id="edgingTotalSlices" class="text-base font-extrabold text-slate-900">0</span>
+          </div>
+          <div class="bg-white px-3.5 py-2 rounded-xl border border-amber-200">
+            <span class="text-slate-500 block">إجمالي م²</span>
+            <span id="edgingTotalArea" class="text-base font-extrabold text-amber-600">0.00 م²</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base font-extrabold text-slate-900">سجل الشرائح المنفذ لها أدد</h3>
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text" id="searchEdging" placeholder="بحث برقم البلوك أو صنيعي أدد..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-amber-500 outline-none" />
+          </div>
+        </div>
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-right text-sm whitespace-nowrap">
+            <thead class="bg-slate-50 text-slate-600 text-xs font-bold border-b border-slate-200">
+              <tr>
+                <th class="px-3 py-3">التاريخ</th>
+                <th class="px-3 py-3">صنيعي النشر</th>
+                <th class="px-3 py-3">المشرف</th>
+                <th class="px-3 py-3">رقم البلوك</th>
+                <th class="px-3 py-3">الخامة</th>
+                <th class="px-3 py-3">طول</th>
+                <th class="px-3 py-3">عرض</th>
+                <th class="px-3 py-3">سمك (سم)</th>
+                <th class="px-3 py-3">الشرائح</th>
+                <th class="px-3 py-3">م²</th>
+                <th class="px-3 py-3">صنيعي أدد</th>
+                <th class="px-3 py-3">الحالة</th>
+                <th class="px-3 py-3">ملاحظات</th>
+              </tr>
+            </thead>
+            <tbody id="edgingTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Datalists for Autocomplete -->
+  <datalist id="quarrySuggestions">
+    <option value="محجر أسوان"></option>
+    <option value="محجر حلايب"></option>
+    <option value="محجر جبل الجلالة"></option>
+    <option value="محجر البحر الأحمر"></option>
+  </datalist>
+  <datalist id="materialSuggestions">
+    <option value="جرانيت حلايب"></option>
+    <option value="جرانيت جندولا"></option>
+    <option value="جرانيت فيردي غزال"></option>
+    <option value="جرانيت أحمر أسواني"></option>
+    <option value="جرانيت أسود أسواني"></option>
+    <option value="جرانيت روزا نصر"></option>
+  </datalist>
+  <datalist id="craftsmanSuggestions">
+    <option value="محمد حسن"></option>
+    <option value="أحمد إبراهيم"></option>
+    <option value="محمود سيد"></option>
+  </datalist>
+  <datalist id="supervisorSuggestions">
+    <option value="م. طارق عبد الله"></option>
+    <option value="م. كريم فؤاد"></option>
+  </datalist>
+  <datalist id="edgingCraftsmanSuggestions">
+    <option value="خالد محمود"></option>
+    <option value="مصطفى كامل"></option>
+    <option value="يوسف عادل"></option>
+  </datalist>
+  <datalist id="blockNumberSuggestions"></datalist>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">تأكيد الحذف</h3>
+          <p id="confirmModalMsg" class="text-xs text-slate-500 mt-0.5">هل أنت متأكد من حذف هذا السجل؟</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="btnCancelDelete" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">إلغاء</button>
+        <button id="btnConfirmDelete" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">نعم، احذف</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'modern_stone_sawing_v1';
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0Hw6hU6cYDYzu00YYv66anP2-iXGqwlLRbsBbKkxHK0tqKstV_-8tKsp81_vriGi5nA/exec';
+
+      function getTodayISO() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      const DEFAULT_STATE = {
+        blocks: [
+          {
+            id: 'blk_1',
+            date: '2026-11-28',
+            quarry: 'محجر حلايب',
+            length: 2.80,
+            width: 1.60,
+            height: 1.50,
+            m3: 6.720,
+            material: 'جرانيت حلايب',
+            blockNumber: 'B-101'
+          },
+          {
+            id: 'blk_2',
+            date: '2026-11-30',
+            quarry: 'محجر أسوان',
+            length: 2.60,
+            width: 1.50,
+            height: 1.40,
+            m3: 5.460,
+            material: 'جرانيت أحمر أسواني',
+            blockNumber: 'B-102'
+          },
+          {
+            id: 'blk_3',
+            date: '2026-12-01',
+            quarry: 'محجر البحر الأحمر',
+            length: 3.00,
+            width: 1.70,
+            height: 1.45,
+            m3: 7.395,
+            material: 'جرانيت جندولا',
+            blockNumber: 'B-103'
+          }
+        ],
+        sawings: [
+          {
+            id: 'saw_1',
+            date: '2026-12-01',
+            craftsman: 'محمد حسن',
+            supervisor: 'م. طارق عبد الله',
+            blockNumber: 'B-101',
+            material: 'جرانيت حلايب',
+            length: 2.80,
+            width: 1.60,
+            thickness: 2,
+            slices: 25,
+            m2: 112.00,
+            notes: 'جودة نشر ممتازة',
+            edgingCraftsman: 'خالد محمود',
+            status: 'تم أدد'
+          },
+          {
+            id: 'saw_2',
+            date: '2026-12-02',
+            craftsman: 'أحمد إبراهيم',
+            supervisor: 'م. طارق عبد الله',
+            blockNumber: 'B-101',
+            material: 'جرانيت حلايب',
+            length: 2.80,
+            width: 1.60,
+            thickness: 3,
+            slices: 18,
+            m2: 80.64,
+            notes: 'شرائح درج',
+            edgingCraftsman: 'مصطفى كامل',
+            status: 'لم يتم أدد'
+          },
+          {
+            id: 'saw_3',
+            date: '2026-12-02',
+            craftsman: 'محمود سيد',
+            supervisor: 'م. كريم فؤاد',
+            blockNumber: 'B-102',
+            material: 'جرانيت أحمر أسواني',
+            length: 2.60,
+            width: 1.50,
+            thickness: 2,
+            slices: 30,
+            m2: 117.00,
+            notes: 'تسليم فوري',
+            edgingCraftsman: 'خالد محمود',
+            status: 'تم أدد'
+          }
+        ]
+      };
+
+      let state = loadState();
+      let activeTab = 'entry';
+      let pendingDelete = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.blocks) && Array.isArray(parsed.sawings)) {
+              return parsed;
+            }
+          }
+        } catch (e) {
+          // ignore storage errors in restricted environments
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // ignore storage errors
+        }
+      }
+
+      function setSyncBadge(text, ok = true) {
+        const el = document.getElementById('syncStatusBadge');
+        if (!el) return;
+        el.className = ok
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-900/50 text-emerald-200 text-xs font-semibold border border-emerald-700/50'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-900/50 text-amber-200 text-xs font-semibold border border-amber-700/50';
+        el.innerHTML = `<span class="w-2 h-2 rounded-full ${ok ? 'bg-emerald-400' : 'bg-amber-400'}"></span><span>${text}</span>`;
+      }
+
+      async function syncFromSheet(silent = false) {
+        setSyncBadge('جاري المزامنة...', true);
+        try {
+          const res = await fetch(`${APPS_SCRIPT_URL}?action=getData`);
+          const json = await res.json();
+          if (json && json.ok && json.data) {
+            state.blocks = (json.data.blocks || []).map((b, i) => ({
+              id: `blk_${b.rowNumber || i}`,
+              rowNumber: b.rowNumber,
+              date: b.date,
+              quarry: b.quarry,
+              length: b.length,
+              width: b.width,
+              height: b.height,
+              m3: b.m3,
+              material: b.material,
+              blockNumber: b.blockNumber
+            }));
+            state.sawings = (json.data.sawings || []).map((sw, i) => ({
+              id: `saw_${sw.rowNumber || i}`,
+              rowNumber: sw.rowNumber,
+              date: sw.date,
+              craftsman: sw.craftsman,
+              supervisor: sw.supervisor,
+              blockNumber: sw.blockNumber,
+              material: sw.material,
+              length: sw.length,
+              width: sw.width,
+              thickness: sw.thickness,
+              slices: sw.slices,
+              m2: sw.m2,
+              notes: sw.notes,
+              edgingCraftsman: sw.edgingCraftsman,
+              status: sw.status
+            }));
+            saveState();
+            renderAll();
+            setSyncBadge('متصل بجوجل شيت', true);
+            if (!silent) showToast('تمت المزامنة مع جوجل شيت بنجاح');
+          }
+        } catch (err) {
+          setSyncBadge('وضع محلي (بدون اتصال)', false);
+          if (!silent) showToast('تعذر الاتصال بجوجل شيت، يتم العمل بالنسخة المحلية', 'error');
+        }
+      }
+
+      async function postToSheet(payload) {
+        setSyncBadge('جاري الحفظ في الشيت...', true);
+        try {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const json = await res.json();
+          if (json && json.ok && json.data) {
+            await syncFromSheet(true);
+          } else {
+            setSyncBadge('متصل بجوجل شيت', true);
+          }
+        } catch (err) {
+          setSyncBadge('وضع محلي (حفظ مؤقت)', false);
+        }
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        const colors = type === 'error'
+          ? 'bg-rose-600 text-white'
+          : type === 'purple'
+            ? 'bg-purple-700 text-white'
+            : 'bg-slate-900 text-white';
+        toast.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 pointer-events-auto animate-card-in`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.remove();
+        }, 3200);
+      }
+
+      function calcSawingDeductedM3(item) {
+        const m2 = Number(item.m2) || 0;
+        const thicknessCm = Number(item.thickness) || 0;
+        return m2 * (thicknessCm / 100);
+      }
+
+      function normalizeBlockNum(str) {
+        return String(str || '').trim().toUpperCase();
+      }
+
+      function getBlockStats(blockNumber) {
+        const norm = normalizeBlockNum(blockNumber);
+        const block = state.blocks.find(b => normalizeBlockNum(b.blockNumber) === norm);
+        if (!block) return null;
+
+        const cuts = state.sawings.filter(s => normalizeBlockNum(s.blockNumber) === norm);
+        const cutsCount = cuts.length;
+        const usedM3 = cuts.reduce((sum, s) => sum + calcSawingDeductedM3(s), 0);
+        const originalM3 = Number(block.m3) || 0;
+        const remainingM3 = Math.max(0, originalM3 - usedM3);
+        const remainingPct = originalM3 > 0 ? Math.max(0, Math.min(100, (remainingM3 / originalM3) * 100)) : 0;
+
+        let statusKey = 'available';
+        let statusLabel = 'متاح';
+        if (remainingM3 <= 0.01) {
+          statusKey = 'empty';
+          statusLabel = 'منتهي';
+        } else if (remainingPct <= 25) {
+          statusKey = 'low';
+          statusLabel = 'قارب على النفاد';
+        }
+
+        return {
+          block,
+          cutsCount,
+          usedM3,
+          originalM3,
+          remainingM3,
+          remainingPct,
+          statusKey,
+          statusLabel
+        };
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // ==================== TAB SWITCHING ====================
+      function closeMobileSidebar() {
+        const sb = document.getElementById('appSidebar');
+        const bd = document.getElementById('sidebarBackdrop');
+        if (sb) sb.classList.add('translate-x-full');
+        if (bd) bd.classList.add('hidden');
+      }
+
+      function openMobileSidebar() {
+        const sb = document.getElementById('appSidebar');
+        const bd = document.getElementById('sidebarBackdrop');
+        if (sb) sb.classList.remove('translate-x-full');
+        if (bd) bd.classList.remove('hidden');
+      }
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const isMatch = btn.dataset.tab === tabName;
+          btn.classList.toggle('tab-active', isMatch);
+          btn.classList.toggle('text-slate-300', !isMatch);
+          btn.classList.toggle('hover:bg-slate-800', !isMatch);
+          btn.classList.toggle('hover:text-white', !isMatch);
+        });
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
+        });
+        closeMobileSidebar();
+        if (tabName === 'sawing') {
+          updatePurpleCard();
+        }
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // ==================== KPI & SUGGESTIONS ====================
+      function renderKPIs() {
+        const totalBlocks = state.blocks.length;
+        const totalOrigVol = state.blocks.reduce((sum, b) => sum + (Number(b.m3) || 0), 0);
+        const totalUsedVol = state.sawings.reduce((sum, s) => sum + calcSawingDeductedM3(s), 0);
+        const totalRemVol = Math.max(0, totalOrigVol - totalUsedVol);
+
+        const totalSawingM2 = state.sawings.reduce((sum, s) => sum + (Number(s.m2) || 0), 0);
+        const edgedItems = state.sawings.filter(s => s.status === 'تم أدد');
+        const totalEdgingM2 = edgedItems.reduce((sum, s) => sum + (Number(s.m2) || 0), 0);
+        const totalEdgingSlices = edgedItems.reduce((sum, s) => sum + (Number(s.slices) || 0), 0);
+
+        document.getElementById('kpiTotalBlocks').textContent = totalBlocks;
+        document.getElementById('kpiTotalBlocksVol').textContent = `${totalOrigVol.toFixed(2)} م³ أصلي`;
+        document.getElementById('kpiRemainingVol').textContent = `${totalRemVol.toFixed(2)} م³`;
+        document.getElementById('kpiTotalCuts').textContent = `${state.sawings.length} قلبة منفذة`;
+        document.getElementById('kpiSawingM2').textContent = `${totalSawingM2.toFixed(2)} م²`;
+        document.getElementById('kpiSawingCount').textContent = `${state.sawings.length} عملية نشر`;
+        document.getElementById('kpiEdgingM2').textContent = `${totalEdgingM2.toFixed(2)} م²`;
+        document.getElementById('kpiEdgingCount').textContent = `${totalEdgingSlices} شريحة جاهزة`;
+        document.getElementById('edgingTabBadge').textContent = edgedItems.length;
+
+        document.getElementById('edgingTotalSlices').textContent = totalEdgingSlices;
+        document.getElementById('edgingTotalArea').textContent = `${totalEdgingM2.toFixed(2)} م²`;
+
+        // Update block number datalist
+        const dl = document.getElementById('blockNumberSuggestions');
+        dl.innerHTML = state.blocks
+          .map(b => `<option value="${escapeHtml(b.blockNumber)}">${escapeHtml(b.material)} - ${escapeHtml(b.quarry)}</option>`)
+          .join('');
+      }
+
+      // ==================== TAB 1: BLOCK ENTRY ====================
+      const blockLengthInput = document.getElementById('blockLength');
+      const blockWidthInput = document.getElementById('blockWidth');
+      const blockHeightInput = document.getElementById('blockHeight');
+      const blockM3Input = document.getElementById('blockM3');
+
+      function autoCalcBlockM3() {
+        const l = parseFloat(blockLengthInput.value) || 0;
+        const w = parseFloat(blockWidthInput.value) || 0;
+        const h = parseFloat(blockHeightInput.value) || 0;
+        if (l > 0 && w > 0 && h > 0) {
+          blockM3Input.value = (l * w * h).toFixed(3);
+        }
+      }
+      [blockLengthInput, blockWidthInput, blockHeightInput].forEach(el => {
+        el.addEventListener('input', autoCalcBlockM3);
+      });
+
+      function resetBlockForm() {
+        document.getElementById('blockForm').reset();
+        document.getElementById('blockEditId').value = '';
+        document.getElementById('blockDate').value = getTodayISO();
+        document.getElementById('entryFormModeBadge').classList.add('hidden');
+        document.getElementById('btnCancelBlockEdit').classList.add('hidden');
+        document.getElementById('btnSaveBlock').querySelector('span').textContent = 'حفظ البلوك في الدخول والمخزون';
+      }
+
+      document.getElementById('btnCancelBlockEdit').addEventListener('click', resetBlockForm);
+
+      document.getElementById('blockForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('blockEditId').value;
+        const blockNumber = document.getElementById('blockNumber').value.trim();
+        const norm = normalizeBlockNum(blockNumber);
+
+        const duplicate = state.blocks.find(b => normalizeBlockNum(b.blockNumber) === norm && b.id !== editId);
+        if (duplicate) {
+          showToast(`رقم البلوك "${blockNumber}" مسجل بالفعل!`, 'error');
+          return;
+        }
+
+        const record = {
+          id: editId || `blk_${Date.now()}`,
+          date: document.getElementById('blockDate').value,
+          quarry: document.getElementById('blockQuarry').value.trim(),
+          length: parseFloat(blockLengthInput.value) || 0,
+          width: parseFloat(blockWidthInput.value) || 0,
+          height: parseFloat(blockHeightInput.value) || 0,
+          m3: parseFloat(blockM3Input.value) || 0,
+          material: document.getElementById('blockMaterial').value.trim(),
+          blockNumber
+        };
+
+        if (editId) {
+          const idx = state.blocks.findIndex(b => b.id === editId);
+          if (idx !== -1) state.blocks[idx] = record;
+          showToast(`تم تحديث بيانات البلوك ${blockNumber}`);
+        } else {
+          state.blocks.unshift(record);
+          showToast(`تم تسجيل دخول البلوك ${blockNumber} وإضافته للمخزون`);
+        }
+
+        if (editId) {
+          const existing = state.blocks.find(b => b.id === editId);
+          if (existing && existing.rowNumber) record.rowNumber = existing.rowNumber;
+        }
+        saveState();
+        resetBlockForm();
+        renderAll();
+        postToSheet({ action: 'saveBlock', record });
+      });
+
+      function renderEntryTable() {
+        const q = document.getElementById('searchEntry').value.trim().toLowerCase();
+        const tbody = document.getElementById('entryTableBody');
+        const rows = state.blocks.filter(b =>
+          !q ||
+          b.blockNumber.toLowerCase().includes(q) ||
+          b.material.toLowerCase().includes(q) ||
+          b.quarry.toLowerCase().includes(q)
+        );
+
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-400 text-xs">لا توجد بلوكات مطابقة للبحث</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rows.map(b => `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="px-4 py-3 text-slate-600">${escapeHtml(b.date)}</td>
+            <td class="px-4 py-3 font-extrabold text-purple-700">${escapeHtml(b.blockNumber)}</td>
+            <td class="px-4 py-3 text-slate-700">${escapeHtml(b.quarry)}</td>
+            <td class="px-4 py-3 font-semibold text-slate-800">${escapeHtml(b.material)}</td>
+            <td class="px-4 py-3">${Number(b.length).toFixed(2)}</td>
+            <td class="px-4 py-3">${Number(b.width).toFixed(2)}</td>
+            <td class="px-4 py-3">${Number(b.height).toFixed(2)}</td>
+            <td class="px-4 py-3 font-extrabold text-slate-900">${Number(b.m3).toFixed(3)} م³</td>
+            <td class="px-4 py-3 text-center">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" data-action="edit-block" data-id="${escapeHtml(b.id)}" class="p-1.5 rounded-lg text-slate-500 hover:text-purple-700 hover:bg-purple-50 transition cursor-pointer" title="تعديل">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-action="delete-block" data-id="${escapeHtml(b.id)}" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer" title="حذف">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('searchEntry').addEventListener('input', renderEntryTable);
+
+      // ==================== TAB 2: INVENTORY ====================
+      function renderInventoryTable() {
+        const q = document.getElementById('searchInventory').value.trim().toLowerCase();
+        const statusFilter = document.getElementById('filterInventoryStatus').value;
+        const tbody = document.getElementById('inventoryTableBody');
+
+        const enriched = state.blocks.map(b => getBlockStats(b.blockNumber)).filter(Boolean);
+        const filtered = enriched.filter(item => {
+          const matchesQ = !q ||
+            item.block.blockNumber.toLowerCase().includes(q) ||
+            item.block.material.toLowerCase().includes(q) ||
+            item.block.quarry.toLowerCase().includes(q);
+          const matchesStatus = statusFilter === 'all' || item.statusKey === statusFilter;
+          return matchesQ && matchesStatus;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="10" class="px-4 py-8 text-center text-slate-400 text-xs">لا توجد بلوكات مطابقة في المخزون</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(({ block, cutsCount, usedM3, originalM3, remainingM3, remainingPct, statusKey, statusLabel }) => {
+          const badgeClass = statusKey === 'empty'
+            ? 'bg-rose-100 text-rose-700'
+            : statusKey === 'low'
+              ? 'bg-amber-100 text-amber-800'
+              : 'bg-emerald-100 text-emerald-700';
+
+          return `
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="px-4 py-3 text-slate-600">${escapeHtml(block.date)}</td>
+              <td class="px-4 py-3">
+                <button type="button" data-action="go-sawing-block" data-block="${escapeHtml(block.blockNumber)}" class="font-extrabold text-purple-700 hover:underline cursor-pointer">
+                  ${escapeHtml(block.blockNumber)}
+                </button>
+              </td>
+              <td class="px-4 py-3 text-slate-700">${escapeHtml(block.quarry)}</td>
+              <td class="px-4 py-3 font-semibold text-slate-800">${escapeHtml(block.material)}</td>
+              <td class="px-4 py-3 text-xs text-slate-600">${Number(block.length).toFixed(2)} × ${Number(block.width).toFixed(2)} × ${Number(block.height).toFixed(2)}</td>
+              <td class="px-4 py-3 font-bold text-slate-800">${originalM3.toFixed(3)} م³</td>
+              <td class="px-4 py-3 text-center">
+                <span class="inline-flex items-center justify-center min-w-[2rem] px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 font-extrabold text-xs">
+                  ${cutsCount}
+                </span>
+              </td>
+              <td class="px-4 py-3 font-bold text-amber-700">-${usedM3.toFixed(3)} م³</td>
+              <td class="px-4 py-3">
+                <div class="flex flex-col gap-1 min-w-[90px]">
+                  <span class="font-extrabold text-emerald-700">${remainingM3.toFixed(3)} م³</span>
+                  <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-500 rounded-full" style="width: ${remainingPct.toFixed(0)}%"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">${statusLabel}</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('searchInventory').addEventListener('input', renderInventoryTable);
+      document.getElementById('filterInventoryStatus').addEventListener('change', renderInventoryTable);
+
+      // ==================== TAB 3: SAWING & PURPLE CARD ====================
+      const sawingBlockNumberInput = document.getElementById('sawingBlockNumber');
+      const sawingMaterialInput = document.getElementById('sawingMaterial');
+      const sawingLengthInput = document.getElementById('sawingLength');
+      const sawingWidthInput = document.getElementById('sawingWidth');
+      const sawingThicknessInput = document.getElementById('sawingThickness');
+      const sawingSlicesInput = document.getElementById('sawingSlices');
+      const sawingM2Input = document.getElementById('sawingM2');
+
+      function autoCalcSawingM2() {
+        const l = parseFloat(sawingLengthInput.value) || 0;
+        const w = parseFloat(sawingWidthInput.value) || 0;
+        const slices = parseFloat(sawingSlicesInput.value) || 0;
+        if (l > 0 && w > 0 && slices > 0) {
+          sawingM2Input.value = (l * w * slices).toFixed(2);
+        }
+        updateLiveCutImpact();
+      }
+
+      [sawingLengthInput, sawingWidthInput, sawingSlicesInput, sawingThicknessInput, sawingM2Input].forEach(el => {
+        el.addEventListener('input', () => {
+          if (el !== sawingM2Input) {
+            autoCalcSawingM2();
+          } else {
+            updateLiveCutImpact();
+          }
+        });
+      });
+
+      function updateLiveCutImpact() {
+        const m2 = parseFloat(sawingM2Input.value) || 0;
+        const th = parseFloat(sawingThicknessInput.value) || 0;
+        const deducted = m2 * (th / 100);
+        document.getElementById('sawingPreviewM3').textContent = `${deducted.toFixed(3)} م³`;
+
+        const liveImpactBox = document.getElementById('pcLiveImpact');
+        const liveImpactVal = document.getElementById('pcLiveImpactVal');
+        if (deducted > 0 && !document.getElementById('purpleCardActive').classList.contains('hidden')) {
+          liveImpactBox.classList.remove('hidden');
+          liveImpactVal.textContent = `-${deducted.toFixed(3)} م³`;
+        } else {
+          liveImpactBox.classList.add('hidden');
+        }
+      }
+
+      function updatePurpleCard(autoFillFields = false) {
+        const val = sawingBlockNumberInput.value.trim();
+        const emptyCard = document.getElementById('purpleCardEmpty');
+        const activeCard = document.getElementById('purpleCardActive');
+        const notFoundCard = document.getElementById('purpleCardNotFound');
+
+        if (!val) {
+          emptyCard.classList.remove('hidden');
+          activeCard.classList.add('hidden');
+          notFoundCard.classList.add('hidden');
+          return;
+        }
+
+        const stats = getBlockStats(val);
+        if (!stats) {
+          emptyCard.classList.add('hidden');
+          activeCard.classList.add('hidden');
+          notFoundCard.classList.remove('hidden');
+          document.getElementById('pcMissingNumber').textContent = `رقم البلوك "${val}" غير مسجل في دخول البلوكات`;
+          return;
+        }
+
+        emptyCard.classList.add('hidden');
+        notFoundCard.classList.add('hidden');
+        activeCard.classList.remove('hidden');
+
+        const { block, cutsCount, usedM3, originalM3, remainingM3, remainingPct, statusLabel } = stats;
+        document.getElementById('pcBlockNumber').textContent = block.blockNumber;
+        document.getElementById('pcStatusBadge').textContent = statusLabel;
+        document.getElementById('pcMaterial').textContent = block.material;
+        document.getElementById('pcQuarry').textContent = block.quarry;
+        document.getElementById('pcDate').textContent = block.date;
+        document.getElementById('pcDimensions').textContent = `${Number(block.length).toFixed(2)} × ${Number(block.width).toFixed(2)} × ${Number(block.height).toFixed(2)} م`;
+        document.getElementById('pcRemainingPct').textContent = `${remainingPct.toFixed(0)}%`;
+        document.getElementById('pcProgressBar').style.width = `${remainingPct.toFixed(0)}%`;
+        document.getElementById('pcOriginalM3').textContent = `${originalM3.toFixed(3)} م³`;
+        document.getElementById('pcUsedM3').textContent = `${usedM3.toFixed(3)} م³`;
+        document.getElementById('pcRemainingM3').textContent = `${remainingM3.toFixed(3)} م³`;
+        document.getElementById('pcCutsCount').textContent = cutsCount;
+
+        if (autoFillFields) {
+          if (!sawingMaterialInput.value.trim() || sawingMaterialInput.dataset.autofilled === 'true') {
+            sawingMaterialInput.value = block.material;
+            sawingMaterialInput.dataset.autofilled = 'true';
+          }
+          if (!sawingLengthInput.value) sawingLengthInput.value = Number(block.length).toFixed(2);
+          if (!sawingWidthInput.value) sawingWidthInput.value = Number(block.width).toFixed(2);
+          autoCalcSawingM2();
+        }
+        updateLiveCutImpact();
+      }
+
+      sawingBlockNumberInput.addEventListener('input', () => updatePurpleCard(true));
+      sawingMaterialInput.addEventListener('input', () => {
+        sawingMaterialInput.dataset.autofilled = 'false';
+      });
+
+      function resetSawingForm() {
+        document.getElementById('sawingForm').reset();
+        document.getElementById('sawingEditId').value = '';
+        document.getElementById('sawingDate').value = getTodayISO();
+        sawingMaterialInput.dataset.autofilled = 'false';
+        document.getElementById('sawingFormModeBadge').classList.add('hidden');
+        document.getElementById('btnCancelSawingEdit').classList.add('hidden');
+        document.getElementById('btnSaveSawing').querySelector('span').textContent = 'حفظ إنتاجية النشر';
+        document.getElementById('sawingPreviewM3').textContent = '0.000 م³';
+        updatePurpleCard(false);
+      }
+
+      document.getElementById('btnCancelSawingEdit').addEventListener('click', resetSawingForm);
+
+      document.getElementById('sawingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('sawingEditId').value;
+        const status = document.getElementById('sawingStatus').value;
+        const blockNumber = sawingBlockNumberInput.value.trim();
+
+        const record = {
+          id: editId || `saw_${Date.now()}`,
+          date: document.getElementById('sawingDate').value,
+          craftsman: document.getElementById('sawingCraftsman').value.trim(),
+          supervisor: document.getElementById('sawingSupervisor').value.trim(),
+          blockNumber,
+          material: sawingMaterialInput.value.trim(),
+          length: parseFloat(sawingLengthInput.value) || 0,
+          width: parseFloat(sawingWidthInput.value) || 0,
+          thickness: parseFloat(sawingThicknessInput.value) || 0,
+          slices: parseInt(sawingSlicesInput.value, 10) || 0,
+          m2: parseFloat(sawingM2Input.value) || 0,
+          notes: document.getElementById('sawingNotes').value.trim(),
+          edgingCraftsman: document.getElementById('sawingEdgingCraftsman').value.trim(),
+          status
+        };
+
+        if (editId) {
+          const idx = state.sawings.findIndex(s => s.id === editId);
+          if (idx !== -1) state.sawings[idx] = record;
+          showToast(
+            status === 'تم أدد'
+              ? `تم تعديل النشر وترحيله تلقائياً إلى إنتاجية أدد`
+              : `تم تعديل سجل النشر وتحديث مخزون البلوك ${blockNumber}`
+          );
+        } else {
+          state.sawings.unshift(record);
+          showToast(
+            status === 'تم أدد'
+              ? `تم الحفظ وخصم القلبة من البلوك + الترحيل التلقائي إلى إنتاجية أدد`
+              : `تم حفظ القلبة للبلوك ${blockNumber} وخصمها من المخزون`,
+            'purple'
+          );
+        }
+
+        if (editId) {
+          const existing = state.sawings.find(sw => sw.id === editId);
+          if (existing && existing.rowNumber) record.rowNumber = existing.rowNumber;
+        }
+        saveState();
+        resetSawingForm();
+        renderAll();
+        postToSheet({ action: 'saveSawing', record });
+      });
+
+      function renderSawingTable() {
+        const q = document.getElementById('searchSawing').value.trim().toLowerCase();
+        const statusFilter = document.getElementById('filterSawingStatus').value;
+        const tbody = document.getElementById('sawingTableBody');
+
+        const rows = state.sawings.filter(s => {
+          const matchesQ = !q ||
+            s.blockNumber.toLowerCase().includes(q) ||
+            s.craftsman.toLowerCase().includes(q) ||
+            s.material.toLowerCase().includes(q) ||
+            (s.edgingCraftsman || '').toLowerCase().includes(q);
+          const matchesStatus = statusFilter === 'all' || s.status === statusFilter;
+          return matchesQ && matchesStatus;
+        });
+
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="15" class="px-4 py-8 text-center text-slate-400 text-xs">لا توجد سجلات نشر مطابقة</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rows.map(s => {
+          const deductedM3 = calcSawingDeductedM3(s);
+          const isEdged = s.status === 'تم أدد';
+          return `
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="px-3 py-3 text-slate-600">${escapeHtml(s.date)}</td>
+              <td class="px-3 py-3 font-semibold text-slate-800">${escapeHtml(s.craftsman)}</td>
+              <td class="px-3 py-3 text-slate-600">${escapeHtml(s.supervisor)}</td>
+              <td class="px-3 py-3">
+                <button type="button" data-action="inspect-block" data-block="${escapeHtml(s.blockNumber)}" class="font-extrabold text-purple-700 hover:underline cursor-pointer" title="عرض تفاصيل البلوك">
+                  ${escapeHtml(s.blockNumber)}
+                </button>
+              </td>
+              <td class="px-3 py-3 text-slate-700">${escapeHtml(s.material)}</td>
+              <td class="px-3 py-3">${Number(s.length).toFixed(2)}</td>
+              <td class="px-3 py-3">${Number(s.width).toFixed(2)}</td>
+              <td class="px-3 py-3">${Number(s.thickness)} سم</td>
+              <td class="px-3 py-3 font-bold">${Number(s.slices)}</td>
+              <td class="px-3 py-3 font-extrabold text-emerald-700">${Number(s.m2).toFixed(2)}</td>
+              <td class="px-3 py-3 font-bold text-amber-700">-${deductedM3.toFixed(3)}</td>
+              <td class="px-3 py-3 text-slate-700">${escapeHtml(s.edgingCraftsman || '—')}</td>
+              <td class="px-3 py-3">
+                <select data-action="quick-status" data-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-full text-xs font-extrabold border outline-none cursor-pointer ${isEdged ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-slate-100 text-slate-600 border-slate-300'}">
+                  <option value="لم يتم أدد" ${!isEdged ? 'selected' : ''}>لم يتم أدد</option>
+                  <option value="تم أدد" ${isEdged ? 'selected' : ''}>تم أدد</option>
+                </select>
+              </td>
+              <td class="px-3 py-3 text-xs text-slate-500 max-w-[160px] truncate" title="${escapeHtml(s.notes)}">${escapeHtml(s.notes || '—')}</td>
+              <td class="px-3 py-3 text-center">
+                <div class="inline-flex items-center gap-1">
+                  <button type="button" data-action="edit-sawing" data-id="${escapeHtml(s.id)}" class="p-1.5 rounded-lg text-slate-500 hover:text-purple-700 hover:bg-purple-50 transition cursor-pointer" title="تعديل">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" data-action="delete-sawing" data-id="${escapeHtml(s.id)}" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer" title="حذف">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('searchSawing').addEventListener('input', renderSawingTable);
+      document.getElementById('filterSawingStatus').addEventListener('change', renderSawingTable);
+
+      // ==================== TAB 4: EDGING PRODUCTIVITY ====================
+      function renderEdgingTable() {
+        const q = document.getElementById('searchEdging').value.trim().toLowerCase();
+        const tbody = document.getElementById('edgingTableBody');
+        const rows = state.sawings.filter(s => {
+          if (s.status !== 'تم أدد') return false;
+          if (!q) return true;
+          return (
+            s.blockNumber.toLowerCase().includes(q) ||
+            (s.edgingCraftsman || '').toLowerCase().includes(q) ||
+            s.craftsman.toLowerCase().includes(q) ||
+            s.material.toLowerCase().includes(q)
+          );
+        });
+
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="13" class="px-4 py-10 text-center text-slate-400 text-xs">لا توجد بيانات في إنتاجية أدد حالياً — قم بتغيير الحالة إلى "تم أدد" في قسم إنتاجية نشر للترحيل التلقائي</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rows.map(s => `
+          <tr class="hover:bg-amber-50/40 transition">
+            <td class="px-3 py-3 text-slate-600">${escapeHtml(s.date)}</td>
+            <td class="px-3 py-3 text-slate-700">${escapeHtml(s.craftsman)}</td>
+            <td class="px-3 py-3 text-slate-600">${escapeHtml(s.supervisor)}</td>
+            <td class="px-3 py-3 font-extrabold text-purple-700">${escapeHtml(s.blockNumber)}</td>
+            <td class="px-3 py-3 font-semibold text-slate-800">${escapeHtml(s.material)}</td>
+            <td class="px-3 py-3">${Number(s.length).toFixed(2)}</td>
+            <td class="px-3 py-3">${Number(s.width).toFixed(2)}</td>
+            <td class="px-3 py-3">${Number(s.thickness)} سم</td>
+            <td class="px-3 py-3 font-bold">${Number(s.slices)}</td>
+            <td class="px-3 py-3 font-extrabold text-amber-700">${Number(s.m2).toFixed(2)} م²</td>
+            <td class="px-3 py-3 font-bold text-slate-900">${escapeHtml(s.edgingCraftsman || 'غير محدد')}</td>
+            <td class="px-3 py-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">تم أدد</span>
+            </td>
+            <td class="px-3 py-3 text-xs text-slate-500 max-w-[180px] truncate" title="${escapeHtml(s.notes)}">${escapeHtml(s.notes || '—')}</td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('searchEdging').addEventListener('input', renderEdgingTable);
+
+      // ==================== DELEGATED TABLE ACTIONS ====================
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === 'edit-block') {
+          const b = state.blocks.find(x => x.id === id);
+          if (!b) return;
+          document.getElementById('blockEditId').value = b.id;
+          document.getElementById('blockDate').value = b.date;
+          document.getElementById('blockNumber').value = b.blockNumber;
+          document.getElementById('blockQuarry').value = b.quarry;
+          document.getElementById('blockMaterial').value = b.material;
+          blockLengthInput.value = b.length;
+          blockWidthInput.value = b.width;
+          blockHeightInput.value = b.height;
+          blockM3Input.value = b.m3;
+          document.getElementById('entryFormModeBadge').classList.remove('hidden');
+          document.getElementById('btnCancelBlockEdit').classList.remove('hidden');
+          document.getElementById('btnSaveBlock').querySelector('span').textContent = 'حفظ التعديلات';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (action === 'delete-block') {
+          const b = state.blocks.find(x => x.id === id);
+          if (!b) return;
+          pendingDelete = { type: 'block', id };
+          document.getElementById('confirmModalMsg').textContent = `هل تريد حذف البلوك رقم "${b.blockNumber}"؟`;
+          document.getElementById('confirmModal').classList.remove('hidden');
+          document.getElementById('confirmModal').classList.add('flex');
+        } else if (action === 'edit-sawing') {
+          const s = state.sawings.find(x => x.id === id);
+          if (!s) return;
+          document.getElementById('sawingEditId').value = s.id;
+          document.getElementById('sawingDate').value = s.date;
+          document.getElementById('sawingCraftsman').value = s.craftsman;
+          document.getElementById('sawingSupervisor').value = s.supervisor;
+          sawingBlockNumberInput.value = s.blockNumber;
+          sawingMaterialInput.value = s.material;
+          sawingMaterialInput.dataset.autofilled = 'false';
+          sawingLengthInput.value = s.length;
+          sawingWidthInput.value = s.width;
+          sawingThicknessInput.value = s.thickness;
+          sawingSlicesInput.value = s.slices;
+          sawingM2Input.value = s.m2;
+          document.getElementById('sawingEdgingCraftsman').value = s.edgingCraftsman || '';
+          document.getElementById('sawingStatus').value = s.status;
+          document.getElementById('sawingNotes').value = s.notes || '';
+          document.getElementById('sawingFormModeBadge').classList.remove('hidden');
+          document.getElementById('btnCancelSawingEdit').classList.remove('hidden');
+          document.getElementById('btnSaveSawing').querySelector('span').textContent = 'حفظ التعديلات';
+          updatePurpleCard(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (action === 'delete-sawing') {
+          const s = state.sawings.find(x => x.id === id);
+          if (!s) return;
+          pendingDelete = { type: 'sawing', id };
+          document.getElementById('confirmModalMsg').textContent = `هل تريد حذف سجل النشر للبلوك "${s.blockNumber}"؟ سيتم استرجاع المتر المكعب للمخزون.`;
+          document.getElementById('confirmModal').classList.remove('hidden');
+          document.getElementById('confirmModal').classList.add('flex');
+        } else if (action === 'go-sawing-block' || action === 'inspect-block') {
+          const blockNum = btn.dataset.block;
+          switchTab('sawing');
+          sawingBlockNumberInput.value = blockNum;
+          updatePurpleCard(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      // Quick inline status change in Sawing table (auto-transfers to Edging!)
+      document.addEventListener('change', (e) => {
+        const sel = e.target.closest('select[data-action="quick-status"]');
+        if (!sel) return;
+        const id = sel.dataset.id;
+        const item = state.sawings.find(s => s.id === id);
+        if (!item) return;
+        item.status = sel.value;
+        saveState();
+        renderAll();
+        if (item.rowNumber) {
+          postToSheet({ action: 'updateSawingStatus', rowNumber: item.rowNumber, status: sel.value });
+        } else {
+          postToSheet({ action: 'saveSawing', record: item });
+        }
+        if (sel.value === 'تم أدد') {
+          showToast(`تم ترحيل البلوك ${item.blockNumber} تلقائياً إلى قسم إنتاجية أدد`);
+        } else {
+          showToast(`تم تحديث حالة البلوك ${item.blockNumber} إلى لم يتم أدد`);
+        }
+      });
+
+      // Confirm Delete Modal
+      function closeDeleteModal() {
+        pendingDelete = null;
+        document.getElementById('confirmModal').classList.add('hidden');
+        document.getElementById('confirmModal').classList.remove('flex');
+      }
+
+      document.getElementById('btnCancelDelete').addEventListener('click', closeDeleteModal);
+      document.getElementById('btnConfirmDelete').addEventListener('click', () => {
+        if (!pendingDelete) return;
+        if (pendingDelete.type === 'block') {
+          const target = state.blocks.find(b => b.id === pendingDelete.id);
+          state.blocks = state.blocks.filter(b => b.id !== pendingDelete.id);
+          showToast('تم حذف البلوك بنجاح');
+          if (target) postToSheet({ action: 'deleteBlock', blockNumber: target.blockNumber });
+        } else if (pendingDelete.type === 'sawing') {
+          const target = state.sawings.find(s => s.id === pendingDelete.id);
+          state.sawings = state.sawings.filter(s => s.id !== pendingDelete.id);
+          showToast('تم حذف سجل النشر واسترجاع الكمية للمخزون');
+          if (target && target.rowNumber) postToSheet({ action: 'deleteSawing', rowNumber: target.rowNumber });
+        }
+        saveState();
+        closeDeleteModal();
+        renderAll();
+      });
+
+      // Reset Demo Data
+      document.getElementById('btnResetDemo').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState();
+        resetBlockForm();
+        resetSawingForm();
+        renderAll();
+        showToast('تمت استعادة البيانات التجريبية بنجاح');
+      });
+
+      // Export CSV
+      document.getElementById('btnExportAll').addEventListener('click', () => {
+        const headers = [
+          'القسم', 'التاريخ', 'رقم البلوك', 'المحجر/المشرف', 'الخامة',
+          'الطول', 'العرض', 'الارتفاع/السمك', 'عدد الشرائح', 'م2', 'م3', 'صنيعي النشر', 'صنيعي أدد', 'الحالة', 'ملاحظات'
+        ];
+        const lines = [headers.join(',')];
+
+        state.blocks.forEach(b => {
+          lines.push([
+            'دخول البلوكات', b.date, b.blockNumber, b.quarry, b.material,
+            b.length, b.width, b.height, '', '', b.m3, '', '', '', ''
+          ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        });
+
+        state.sawings.forEach(s => {
+          lines.push([
+            'إنتاجية نشر', s.date, s.blockNumber, s.supervisor, s.material,
+            s.length, s.width, s.thickness, s.slices, s.m2, calcSawingDeductedM3(s).toFixed(3),
+            s.craftsman, s.edgingCraftsman || '', s.status, s.notes || ''
+          ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        });
+
+        const csvContent = '\uFEFF' + lines.join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `modern_stone_sawing_${getTodayISO()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير ملف CSV بنجاح');
+      });
+
+      function renderAll() {
+        renderKPIs();
+        renderEntryTable();
+        renderInventoryTable();
+        renderSawingTable();
+        renderEdgingTable();
+        updatePurpleCard(false);
+        if (window.lucide) {
+          lucide.createIcons();
+        }
+      }
+
+      document.getElementById('btnSyncSheet').addEventListener('click', () => syncFromSheet(false));
+      document.getElementById('btnSyncSheetMobile').addEventListener('click', () => syncFromSheet(false));
+      document.getElementById('btnOpenSidebar').addEventListener('click', openMobileSidebar);
+      document.getElementById('btnCloseSidebar').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+      // Init defaults
+      document.getElementById('blockDate').value = getTodayISO();
+      document.getElementById('sawingDate').value = getTodayISO();
+      renderAll();
+      syncFromSheet(true);
+    })();
+  </script>
+</body>
+</html>
