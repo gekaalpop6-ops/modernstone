@@ -1,0 +1,1 @@
+Extracted from the supplied index.html. Original design, content, and JavaScript logic are preserved. Only inline CSS and JavaScript were moved into separate files. Open index.html in a browser or VS Code. External libraries/fonts remain on their original CDN links.

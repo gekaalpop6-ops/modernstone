@@ -1,0 +1,60 @@
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.35);
+    }
+    .purple-card-glow {
+      background: linear-gradient(145deg, #5b21b6 0%, #7c3aed 55%, #4c1d95 100%);
+      box-shadow: 0 14px 30px -6px rgba(109, 40, 217, 0.42);
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-card-in {
+      animation: fadeSlideIn 0.24s ease-out forwards;
+    }
+    /* Custom scrollbar for tables */
+    .table-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body * { visibility: hidden !important; }
+      #edgingReportModal { position: static !important; overflow: visible !important; background: white !important; }
+      #edgingReportPrintArea, #edgingReportPrintArea * { visibility: visible !important; }
+      #edgingReportPrintArea {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        background: white !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      .no-print { display: none !important; }
+    }
+  
