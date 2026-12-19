@@ -2,7 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'modern_stone_erp_local_v4';
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbztSpTTD84XzhoW36umuQA4yejAnVmzBKibY1bYzXF5-PQ_Apca4jhPHFWRCjTVkhJNQw/exec';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzpT_SmWjQpFf306JHlwZXJ_ErM9uf1sL61dwE27ED-TfwP2vZ4d96aPdVEXJx8Oq3AFQ/exec';
 
   const todayISO = () => {
     const d = new Date();
