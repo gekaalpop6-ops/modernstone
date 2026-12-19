@@ -1,6 +1,6 @@
     (function () {
       const STORAGE_KEY = 'modern_stone_sawing_v2';
-      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0Hw6hU6cYDYzu00YYv66anP2-iXGqwlLRbsBbKkxHK0tqKstV_-8tKsp81_vriGi5nA/exec';
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbztSpTTD84XzhoW36umuQA4yejAnVmzBKibY1bYzXF5-PQ_Apca4jhPHFWRCjTVkhJNQw/exec';
 
       function getTodayISO() {
         const d = new Date();
